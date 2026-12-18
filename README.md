@@ -7,14 +7,14 @@ Memecoin scanner for Solana: watches every new pump.fun launch and flags the ris
   &nbsp;<a href="https://memecoinapi.com/keys"><b>Get an API key &rarr;</b></a>
 </p>
 
-![license](https://img.shields.io/badge/license-MIT-green) ![node](https://img.shields.io/badge/node-%3E%3D18-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
+[![npm version](https://img.shields.io/npm/v/memecoin-scanner?color=14f195)](https://www.npmjs.com/package/memecoin-scanner) [![npm downloads](https://img.shields.io/npm/dm/memecoin-scanner)](https://www.npmjs.com/package/memecoin-scanner) ![license](https://img.shields.io/badge/license-MIT-green) ![node](https://img.shields.io/badge/node-%3E%3D18-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 ## Quick start
 
 ```bash
 export MEMECOINAPI_KEY=c2a_your_key        # PowerShell: $env:MEMECOINAPI_KEY="c2a_your_key"
-npx github:blixtrade/memecoin-scanner
-npx github:blixtrade/memecoin-scanner --max-top10 25 --interval 10
+npx memecoin-scanner
+npx memecoin-scanner --max-top10 25 --interval 10
 ```
 
 Make the key at [memecoinapi.com/keys](https://memecoinapi.com/keys). Calls cost a fraction of a cent each from prepaid credit; see [pricing](https://memecoinapi.com/pricing).
@@ -31,7 +31,7 @@ ok    ch,           $5.0K  FgpgEKXQH8smb12HQ8rJhjendG7hxXfrWGG8BKzYpump
 ## Use it from Node
 
 ```bash
-npm install github:blixtrade/memecoin-scanner
+npm install memecoin-scanner
 ```
 
 ```js
