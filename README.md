@@ -2,6 +2,12 @@
 
 Memecoin scanner for Solana: watches every new pump.fun launch and flags the risky ones (mint or freeze authority on, top holders own too much, serial dev with no graduations) in your terminal.
 
+[![CI](https://github.com/blixtrade/memecoin-scanner/actions/workflows/test.yml/badge.svg)](https://github.com/blixtrade/memecoin-scanner/actions/workflows/test.yml) [![GitHub stars](https://img.shields.io/github/stars/blixtrade/memecoin-scanner?style=flat&color=14f195)](https://github.com/blixtrade/memecoin-scanner/stargazers) [![Good first issues](https://img.shields.io/github/issues/blixtrade/memecoin-scanner/good%20first%20issue?label=good%20first%20issues&color=7c3aed)](https://github.com/blixtrade/memecoin-scanner/labels/good%20first%20issue) ![Node 18+](https://img.shields.io/badge/node-%E2%89%A518-5FA04E) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+<p align="center">
+  <img src="assets/demo.svg" alt="memecoin-scanner demo" width="820">
+</p>
+
 <p>
   <a href="https://memecoinapi.com"><b>Powered by memecoinapi.com</b></a>: one API for pump.fun and every memecoin launchpad.
   &nbsp;<a href="https://memecoinapi.com/keys"><b>Get an API key &rarr;</b></a>
