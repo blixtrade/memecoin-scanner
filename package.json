@@ -4,17 +4,21 @@
   "description": "Memecoin scanner for Solana: watches every new pump.fun launch and flags the risky ones (mint or freeze authority on, top holders own too much, serial dev with no graduations) in your terminal. memecoinapi.com",
   "type": "module",
   "main": "index.js",
-  "exports": "./index.js",
+  "exports": {
+    "types": "./index.d.ts",
+    "import": "./index.js"
+  },
   "bin": {
     "memecoin-scanner": "cli.js"
   },
   "files": [
     "index.js",
     "cli.js",
-    "lib"
+    "lib",
+    "index.d.ts"
   ],
   "scripts": {
-    "test": "node --test test/run.test.js"
+    "test": "node --test"
   },
   "keywords": [
     "memecoin",
@@ -49,5 +53,6 @@
   },
   "bugs": {
     "url": "https://github.com/blixtrade/memecoin-scanner/issues"
-  }
+  },
+  "types": "./index.d.ts"
 }
