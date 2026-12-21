@@ -3,7 +3,7 @@ import { usd, pct, num, short, ago, yes, table } from './lib/format.js';
 export { API, KEY_URL, MemecoinApiError };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export const USAGE = 'Usage: memecoin-scanner [--interval 15] [--max-top10 30] [--once] [--json]';
+export const USAGE = 'Usage: memecoin-scanner [--interval 15] [--max-top10 30] [--once] [--json] [--only-clean | --only-risky]';
 
 /** Red flags in an audit answer. Empty list = nothing obviously wrong. */
 export function judge(a, { maxTop10 = 30 } = {}) {
@@ -32,12 +32,21 @@ export async function scanOnce(seen = new Set(), opts = {}) {
 
 export const line = (r) => (r.flags.length ? 'RISKY ' : 'ok    ') + (r.coin.symbol || '?').padEnd(10) + ' ' + usd(r.coin.market_cap_usd).padStart(8) + '  ' + r.coin.mint + (r.flags.length ? '  <- ' + r.flags.join('; ') : '');
 
+/** Keep only clean (no flags) or only risky (has flags) rows. Passing both is an error. */
+export function filterRows(rows, args = {}) {
+  if (args['only-clean'] && args['only-risky']) throw new Error('--only-clean and --only-risky cannot be used together');
+  if (args['only-clean']) return rows.filter((r) => r.flags.length === 0);
+  if (args['only-risky']) return rows.filter((r) => r.flags.length > 0);
+  return rows;
+}
+
 export async function run(args) {
+  filterRows([], args);
   const opts = { maxTop10: Number(args['max-top10']) || 30 };
   const seen = new Set();
   for (;;) {
     const rows = await scanOnce(seen, opts);
-    for (const r of rows) console.log(args.json ? JSON.stringify(r) : line(r));
+    for (const r of filterRows(rows, args)) console.log(args.json ? JSON.stringify(r) : line(r));
     if (args.once) return null;
     await sleep((Number(args.interval) || 15) * 1000);
   }
