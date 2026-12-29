@@ -43,6 +43,17 @@ test('defaults are maxTop10 30 and interval 15 (#1)', async () => {
   assert.ok(judge({ top10_pct: 31 }).includes('top 10 hold 31%'));
   reset();
   const out = []; const orig = console.log; console.log = (s) => out.push(s);
-  try { await run({ once: true }); } finally { console.log = orig; }
-  assert.ok(out.length > 0);
+  const originalSetTimeout = globalThis.setTimeout;
+  const stop = new Error('stop after the first scan');
+  let delay;
+  globalThis.setTimeout = (_callback, ms) => { delay = ms; throw stop; };
+  try {
+    await assert.rejects(run({}), (error) => error === stop);
+  } finally {
+    globalThis.setTimeout = originalSetTimeout;
+    console.log = orig;
+  }
+  assert.equal(delay, 15000);
+  assert.equal(out.length, fx.launches.launches.length);
+  assert.ok(out.every((l) => l.startsWith('ok')));
 });
