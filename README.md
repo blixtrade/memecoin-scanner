@@ -46,6 +46,8 @@ npx memecoin-scanner
 npx memecoin-scanner --max-top10 25 --interval 10
 ```
 
+`--max-top10` accepts 0–100 (default 30; 0 flags any positive top-10 share). `--interval` accepts 1–2147483 seconds (default 15); larger values would overflow Node's timer and are rejected.
+
 Make the key at [memecoinapi.com/keys](https://memecoinapi.com/keys). Calls cost a fraction of a cent each from prepaid credit; see [pricing](https://memecoinapi.com/pricing).
 
 ## What it looks like
