@@ -52,7 +52,7 @@ const parseFlag = (value, fallback, min, max, name) => {
 export async function run(args) {
   filterRows([], args);
   const opts = { maxTop10: parseFlag(args['max-top10'], 30, 0, 100, '--max-top10') };
-  const interval = parseFlag(args.interval, 15, 1, Infinity, '--interval');
+  const interval = parseFlag(args.interval, 15, 1, 2147483, '--interval');
   const seen = new Set();
   for (;;) {
     const rows = await scanOnce(seen, opts);
