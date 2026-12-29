@@ -25,8 +25,12 @@ export async function scanOnce(seen = new Set(), opts = {}) {
   const out = [];
   for (const t of fresh) {
     seen.add(t.mint);
-    const a = await call('/v1/memecoin/token/' + addr(t.mint, 'mint') + '/audit');
-    out.push({ coin: t, audit: a, flags: judge(a, opts) });
+    try {
+      const a = await call('/v1/memecoin/token/' + addr(t.mint, 'mint') + '/audit');
+      out.push({ coin: t, audit: a, flags: judge(a, opts) });
+    } catch (e) {
+      out.push({ coin: t, audit: null, error: e.message, flags: ['audit failed'] });
+    }
   }
   return out;
 }
