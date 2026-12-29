@@ -31,5 +31,18 @@ test('run respects --max-top10 0 and validates numeric flags before scanning (#1
   const out = []; const orig = console.log; console.log = (s) => out.push(s);
   try { await run({ once: true, 'max-top10': '0' }); } finally { console.log = orig; }
   assert.ok(out.length > 0);
+  assert.ok(out.some((l) => l.startsWith('RISKY')));
   assert.ok(judge({ top10_pct: 1 }, { maxTop10: 0 }).includes('top 10 hold 1%'));
+  reset();
+  await assert.rejects(run({ once: true, interval: '2147484' }), /Invalid --interval value/);
+  assert.equal(calls.length, 0);
+});
+
+test('defaults are maxTop10 30 and interval 15 (#1)', async () => {
+  assert.deepEqual(judge({ top10_pct: 30 }), []);
+  assert.ok(judge({ top10_pct: 31 }).includes('top 10 hold 31%'));
+  reset();
+  const out = []; const orig = console.log; console.log = (s) => out.push(s);
+  try { await run({ once: true }); } finally { console.log = orig; }
+  assert.ok(out.length > 0);
 });
