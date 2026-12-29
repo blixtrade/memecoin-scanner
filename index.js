@@ -41,14 +41,23 @@ export function filterRows(rows, args = {}) {
   return rows;
 }
 
+const parseFlag = (value, fallback, min, max, name) => {
+  if (value === undefined) return fallback;
+  const n = Number(value);
+  if (typeof value === 'boolean' || (typeof value === 'string' && !value.trim()) || !Number.isFinite(n) || n < min || n > max)
+    throw new Error('Invalid ' + name + ' value "' + value + '". Expected a number ' + (max === Infinity ? 'of at least ' + min : 'from ' + min + ' to ' + max) + '.\n' + USAGE);
+  return n;
+};
+
 export async function run(args) {
   filterRows([], args);
-  const opts = { maxTop10: Number(args['max-top10']) || 30 };
+  const opts = { maxTop10: parseFlag(args['max-top10'], 30, 0, 100, '--max-top10') };
+  const interval = parseFlag(args.interval, 15, 1, Infinity, '--interval');
   const seen = new Set();
   for (;;) {
     const rows = await scanOnce(seen, opts);
     for (const r of filterRows(rows, args)) console.log(args.json ? JSON.stringify(r) : line(r));
     if (args.once) return null;
-    await sleep((Number(args.interval) || 15) * 1000);
+    await sleep(interval * 1000);
   }
 }
