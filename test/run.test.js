@@ -20,3 +20,16 @@ test('run --once --only-risky prints only risky launches', async () => {
 });
 
 test('judge deduplicates overlapping red flags', () => { const f = judge({ suspicious: true, red_flags: ['marked suspicious', 'Marked Suspicious', 'other flag', 'other flag'] }); assert.deepEqual(f, ['marked suspicious', 'other flag']); });
+
+test('run respects --max-top10 0 and validates numeric flags before scanning (#1)', async () => {
+  for (const args of [{ 'max-top10': '-5' }, { 'max-top10': '101' }, { 'max-top10': 'abc' }, { 'max-top10': '' }, { 'max-top10': true }, { interval: '0' }, { interval: '-1' }, { interval: 'abc' }, { interval: true }]) {
+    reset();
+    await assert.rejects(run({ once: true, ...args }), /Invalid --(max-top10|interval) value/);
+    assert.equal(calls.length, 0);
+  }
+  reset();
+  const out = []; const orig = console.log; console.log = (s) => out.push(s);
+  try { await run({ once: true, 'max-top10': '0' }); } finally { console.log = orig; }
+  assert.ok(out.length > 0);
+  assert.ok(judge({ top10_pct: 1 }, { maxTop10: 0 }).includes('top 10 hold 1%'));
+});
