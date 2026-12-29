@@ -14,7 +14,8 @@ export function judge(a, { maxTop10 = 30 } = {}) {
   if (a.creator_launches >= 5 && !a.creator_graduations) flags.push('dev launched ' + a.creator_launches + ' coins, none graduated');
   if (a.suspicious) flags.push('marked suspicious');
   for (const f of a.red_flags || []) flags.push(typeof f === 'string' ? f : f.fact || JSON.stringify(f));
-  return flags;
+  const seen = new Set();
+  return flags.filter((f) => { const k = f.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
 /** One scan pass: new launches since the seen set, each audited. */

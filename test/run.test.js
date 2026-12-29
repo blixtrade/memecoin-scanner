@@ -18,3 +18,5 @@ test('run --once --only-risky prints only risky launches', async () => {
   try { await run({ once: true, 'only-risky': true }); } finally { console.log = orig; }
   assert.ok(out.every((l) => l.startsWith('RISKY')));
 });
+
+test('judge deduplicates overlapping red flags', () => { const f = judge({ suspicious: true, red_flags: ['marked suspicious', 'Marked Suspicious', 'other flag', 'other flag'] }); assert.deepEqual(f, ['marked suspicious', 'other flag']); });
