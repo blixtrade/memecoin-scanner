@@ -57,3 +57,28 @@ test('defaults are maxTop10 30 and interval 15 (#1)', async () => {
   assert.equal(out.length, fx.launches.launches.length);
   assert.ok(out.every((l) => l.startsWith('ok')));
 });
+
+test('scanOnce isolates a failed audit and still returns later launches (#2)', async () => {
+  const bad = fx.launches.launches[0], good = fx.launches.launches[1];
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) => {
+    const u = new URL(String(url));
+    if (u.pathname === '/v1/memecoin/launches') return new Response(JSON.stringify({ data: { launches: [bad, good] } }), { status: 200, headers: { 'content-type': 'application/json' } });
+    if (u.pathname.includes(bad.mint)) return new Response(JSON.stringify({ error: { message: 'boom' } }), { status: 500, headers: { 'content-type': 'application/json' } });
+    return originalFetch(url, init);
+  };
+  try {
+    const out = await scanOnce(new Set());
+    assert.equal(out.length, 2);
+    assert.equal(out[0].coin.mint, bad.mint);
+    assert.equal(out[0].audit, null);
+    assert.match(out[0].error, /boom/);
+    assert.deepEqual(out[0].flags, ['audit failed']);
+    assert.equal(out[1].coin.mint, good.mint);
+    assert.ok(out[1].audit);
+    assert.deepEqual(out[1].flags, []);
+    assert.match(line(out[0]), /^RISKY .*audit failed/);
+    assert.equal(filterRows(out, { 'only-clean': true }).length, 1);
+    assert.equal(filterRows(out, { 'only-risky': true }).length, 1);
+  } finally { globalThis.fetch = originalFetch; }
+});
